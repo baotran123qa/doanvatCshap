@@ -1,0 +1,561 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4E9C0ADD-5BB6-4EF2-AEF5-3078399A71C0}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>QLCUAHANG</RootNamespace>
+    <AssemblyName>QLCUAHANG</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="EPPlus, Version=8.0.5.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.8.0.5\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.Interfaces.8.0.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Guna.UI2, Version=2.0.4.7, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
+      <HintPath>packages\Guna.UI2.WinForms.2.0.4.7\lib\net48\Guna.UI2.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Security.Cryptography.Xml.8.0.2\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CrystalReportmenu.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CrystalReportmenu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="DAO\BaoCaodao.cs" />
+    <Compile Include="DAO\hoadondao.cs" />
+    <Compile Include="DAO\Khachhangdao.cs" />
+    <Compile Include="DAO\KNCSDL.cs" />
+    <Compile Include="DAO\lichlamviecdao.cs" />
+    <Compile Include="DAO\menudao.cs" />
+    <Compile Include="DAO\monandao.cs" />
+    <Compile Include="DAO\monuongdao.cs" />
+    <Compile Include="DAO\nhaccdao.cs" />
+    <Compile Include="DAO\nhanviendao.cs" />
+    <Compile Include="DAO\topingdao.cs" />
+    <Compile Include="DataSetbanchay.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetbanchay.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSetdanhsachbill.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetdanhsachbill.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSetmenu.cs">
+      <DependentUpon>DataSetmenu.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSetmenu.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetmenu.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="DataSetthongtinhd.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DataSetthongtinhd.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="FormBaocaokhachhang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormBaocaokhachhang.Designer.cs">
+      <DependentUpon>FormBaocaokhachhang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formbaocaotopping.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formbaocaotopping.Designer.cs">
+      <DependentUpon>Formbaocaotopping.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form_baocaomonan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form_baocaomonan.Designer.cs">
+      <DependentUpon>Form_baocaomonan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Doanhthubanchay.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Doanhthubanchay.Designer.cs">
+      <DependentUpon>Doanhthubanchay.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Doimatkhau.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Doimatkhau.Designer.cs">
+      <DependentUpon>Doimatkhau.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Formdangkyngaylam.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Formdangkyngaylam.Designer.cs">
+      <DependentUpon>Formdangkyngaylam.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FormDangnhap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FormDangnhap.Designer.cs">
+      <DependentUpon>FormDangnhap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Formdanhsachbill.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Formdanhsachbill.Designer.cs">
+      <DependentUpon>Formdanhsachbill.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FormQR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FormQR.Designer.cs">
+      <DependentUpon>FormQR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\FormThongtinhd.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\FormThongtinhd.Designer.cs">
+      <DependentUpon>FormThongtinhd.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Form_baocaomonuong.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Form_baocaomonuong.Designer.cs">
+      <DependentUpon>Form_baocaomonuong.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Form_Menu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Form_Menu.Designer.cs">
+      <DependentUpon>Form_Menu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\Form_QuanLy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Form_QuanLy.Designer.cs">
+      <DependentUpon>Form_QuanLy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_HOADON.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_HOADON.Designer.cs">
+      <DependentUpon>UC_HOADON.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_MONAN.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_MONAN.Designer.cs">
+      <DependentUpon>UC_MONAN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_MONUONG.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_MONUONG.Designer.cs">
+      <DependentUpon>UC_MONUONG.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_QLKHANG.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_QLKHANG.Designer.cs">
+      <DependentUpon>UC_QLKHANG.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_QLNHACUNGCAP.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_QLNHACUNGCAP.Designer.cs">
+      <DependentUpon>UC_QLNHACUNGCAP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_QLNHANVIEN.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_QLNHANVIEN.Designer.cs">
+      <DependentUpon>UC_QLNHANVIEN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_QLTINHLUONG.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_QLTINHLUONG.Designer.cs">
+      <DependentUpon>UC_QLTINHLUONG.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUI\UC_TOPPING.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\UC_TOPPING.Designer.cs">
+      <DependentUpon>UC_TOPPING.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Qlkhachang.cs">
+      <DependentUpon>Qlkhachang.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Qlmonan.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Qlmonan.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Qlkhachang.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Qlkhachang.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Qlmonuong.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Qlmonuong.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Qltopping.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Qltopping.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <EmbeddedResource Include="CrystalReportmenu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CrystalReportmenu.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormBaocaokhachhang.resx">
+      <DependentUpon>FormBaocaokhachhang.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formbaocaotopping.resx">
+      <DependentUpon>Formbaocaotopping.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form_baocaomonan.resx">
+      <DependentUpon>Form_baocaomonan.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Doanhthubanchay.resx">
+      <DependentUpon>Doanhthubanchay.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Doimatkhau.resx">
+      <DependentUpon>Doimatkhau.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Formdangkyngaylam.resx">
+      <DependentUpon>Formdangkyngaylam.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\FormDangnhap.resx">
+      <DependentUpon>FormDangnhap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Formdanhsachbill.resx">
+      <DependentUpon>Formdanhsachbill.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\FormQR.resx">
+      <DependentUpon>FormQR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\FormThongtinhd.resx">
+      <DependentUpon>FormThongtinhd.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Form_baocaomonuong.resx">
+      <DependentUpon>Form_baocaomonuong.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Form_Menu.resx">
+      <DependentUpon>Form_Menu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\Form_QuanLy.resx">
+      <DependentUpon>Form_QuanLy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_HOADON.resx">
+      <DependentUpon>UC_HOADON.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_MONAN.resx">
+      <DependentUpon>UC_MONAN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_MONUONG.resx">
+      <DependentUpon>UC_MONUONG.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_QLKHANG.resx">
+      <DependentUpon>UC_QLKHANG.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_QLNHACUNGCAP.resx">
+      <DependentUpon>UC_QLNHACUNGCAP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_QLNHANVIEN.resx">
+      <DependentUpon>UC_QLNHANVIEN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_QLTINHLUONG.resx">
+      <DependentUpon>UC_QLTINHLUONG.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\UC_TOPPING.resx">
+      <DependentUpon>UC_TOPPING.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Reportbanchay.rdlc" />
+    <EmbeddedResource Include="Reportqldanhsachbill.rdlc" />
+    <EmbeddedResource Include="Reportqlkhachhang.rdlc" />
+    <EmbeddedResource Include="Reportqlmonan.rdlc" />
+    <EmbeddedResource Include="Reportqlmonuong.rdlc" />
+    <EmbeddedResource Include="Reportqltopping.rdlc" />
+    <EmbeddedResource Include="Reportthongtinhd.rdlc" />
+    <None Include="DataSetbanchay.xsc">
+      <DependentUpon>DataSetbanchay.xsd</DependentUpon>
+    </None>
+    <None Include="DataSetbanchay.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetbanchay.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSetbanchay.xss">
+      <DependentUpon>DataSetbanchay.xsd</DependentUpon>
+    </None>
+    <None Include="DataSetdanhsachbill.xsc">
+      <DependentUpon>DataSetdanhsachbill.xsd</DependentUpon>
+    </None>
+    <None Include="DataSetdanhsachbill.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetdanhsachbill.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSetdanhsachbill.xss">
+      <DependentUpon>DataSetdanhsachbill.xsd</DependentUpon>
+    </None>
+    <None Include="DataSetmenu.xsc">
+      <DependentUpon>DataSetmenu.xsd</DependentUpon>
+    </None>
+    <None Include="DataSetmenu.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetmenu.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSetmenu.xss">
+      <DependentUpon>DataSetmenu.xsd</DependentUpon>
+    </None>
+    <None Include="DataSetthongtinhd.xsc">
+      <DependentUpon>DataSetthongtinhd.xsd</DependentUpon>
+    </None>
+    <None Include="DataSetthongtinhd.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DataSetthongtinhd.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="DataSetthongtinhd.xss">
+      <DependentUpon>DataSetthongtinhd.xsd</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Qlmonan.xsc">
+      <DependentUpon>Qlmonan.xsd</DependentUpon>
+    </None>
+    <None Include="Qlmonan.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Qlmonan.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Qlmonan.xss">
+      <DependentUpon>Qlmonan.xsd</DependentUpon>
+    </None>
+    <None Include="Qlkhachang.xsc">
+      <DependentUpon>Qlkhachang.xsd</DependentUpon>
+    </None>
+    <None Include="Qlkhachang.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Qlkhachang.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Qlkhachang.xss">
+      <DependentUpon>Qlkhachang.xsd</DependentUpon>
+    </None>
+    <None Include="Qlmonuong.xsc">
+      <DependentUpon>Qlmonuong.xsd</DependentUpon>
+    </None>
+    <None Include="Qlmonuong.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Qlmonuong.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Qlmonuong.xss">
+      <DependentUpon>Qlmonuong.xsd</DependentUpon>
+    </None>
+    <None Include="Qltopping.xsc">
+      <DependentUpon>Qltopping.xsd</DependentUpon>
+    </None>
+    <None Include="Qltopping.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>Qltopping.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Qltopping.xss">
+      <DependentUpon>Qltopping.xsd</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\User-Coat-Red-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\Dialog-Password-Lock-icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\Screenshot 2025-03-19 144006.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\icontimkiem.jpg" />
+    <None Include="bin\Debug\iconchonnn.jpg" />
+    <None Include="bin\Debug\iconxoa.png" />
+    <None Include="bin\Debug\iconxoahett.png" />
+    <None Include="bin\Debug\iconload.png" />
+    <None Include="bin\Debug\imgadd.png" />
+    <None Include="bin\Debug\iconsua-removebg-preview.png" />
+    <None Include="bin\Debug\iconhan.png" />
+    <None Include="bin\Debug\iconindanhsach.png" />
+    <None Include="bin\Debug\iconxuatbill.png" />
+    <None Include="bin\Debug\iconnhanvien.jpg" />
+    <None Include="bin\Debug\iconnhacungcap.jpg" />
+    <None Include="bin\Debug\iconkhH.png" />
+    <None Include="bin\Debug\icondonhang.png" />
+    <None Include="bin\Debug\icontinhluong.png" />
+    <None Include="bin\Debug\imgLogin.png" />
+    <None Include="bin\Debug\icondatxuat.png" />
+    <None Include="bin\Debug\imgTopping.jpg" />
+    <None Include="bin\Debug\iconmonannn.jpg" />
+    <None Include="bin\Debug\ICONUONG.jpg" />
+    <None Include="bin\Debug\imgBaocao.jpg" />
+    <None Include="bin\Debug\thongke.png" />
+    <None Include="bin\Debug\images-removebg-preview.png" />
+    <None Include="bin\Debug\imgDangXuat.png" />
+    <None Include="bin\Debug\iconsave.png" />
+    <None Include="bin\Debug\Remove-bg.ai_1729073579208.png" />
+    <None Include="bin\Debug\iconcapnhat.png" />
+    <None Include="bin\Debug\iconluuluong.png" />
+    <None Include="bin\Debug\QR.png" />
+    <None Include="bin\Debug\iconquayve.jpg" />
+    <None Include="bin\Debug\soc.png" />
+    <None Include="bin\Debug\iconsua.png" />
+    <None Include="bin\Debug\QR2.png" />
+    <None Include="bin\Debug\treotuong2.png" />
+    <None Include="bin\Debug\treotuong1.png" />
+    <None Include="bin\Debug\treotuong3.png" />
+    <None Include="bin\Debug\Screenshot_2025-06-04_220948-removebg-preview.png" />
+    <None Include="bin\Debug\menu.png" />
+    <None Include="bin\Debug\imgHethong.png" />
+    <None Include="bin\Debug\imgquanly.png" />
+    <None Include="bin\Debug\Screenshot_2025-06-04_223046-removebg-preview.png" />
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

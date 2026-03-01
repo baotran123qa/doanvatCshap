@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Qlmonuong" targetNamespace="http://tempuri.org/Qlmonuong.xsd" xmlns:mstns="http://tempuri.org/Qlmonuong.xsd" xmlns="http://tempuri.org/Qlmonuong.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="Qlmonuong" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="Qlmonuong" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="Qlmonuong">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Qlmonuong" msprop:Generator_RowClassName="QlmonuongRow" msprop:Generator_RowEvHandlerName="QlmonuongRowChangeEventHandler" msprop:Generator_RowDeletedName="QlmonuongRowDeleted" msprop:Generator_RowDeletingName="QlmonuongRowDeleting" msprop:Generator_RowEvArgName="QlmonuongRowChangeEvent" msprop:Generator_TablePropName="_Qlmonuong" msprop:Generator_RowChangedName="QlmonuongRowChanged" msprop:Generator_UserTableName="Qlmonuong" msprop:Generator_RowChangingName="QlmonuongRowChanging" msprop:Generator_TableClassName="QlmonuongDataTable" msprop:Generator_TableVarName="tableQlmonuong">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaMonUong" msprop:Generator_UserColumnName="MaMonUong" msprop:Generator_ColumnPropNameInTable="MaMonUongColumn" msprop:Generator_ColumnPropNameInRow="MaMonUong" msprop:Generator_ColumnVarNameInTable="columnMaMonUong" type="xs:string" minOccurs="0" />
+              <xs:element name="TenMon" msprop:Generator_UserColumnName="TenMon" msprop:Generator_ColumnPropNameInTable="TenMonColumn" msprop:Generator_ColumnPropNameInRow="TenMon" msprop:Generator_ColumnVarNameInTable="columnTenMon" type="xs:string" minOccurs="0" />
+              <xs:element name="Gia" msprop:Generator_UserColumnName="Gia" msprop:Generator_ColumnPropNameInTable="GiaColumn" msprop:Generator_ColumnPropNameInRow="Gia" msprop:Generator_ColumnVarNameInTable="columnGia" type="xs:double" minOccurs="0" />
+              <xs:element name="MaLoaiMon" msprop:Generator_UserColumnName="MaLoaiMon" msprop:Generator_ColumnPropNameInTable="MaLoaiMonColumn" msprop:Generator_ColumnPropNameInRow="MaLoaiMon" msprop:Generator_ColumnVarNameInTable="columnMaLoaiMon" type="xs:string" minOccurs="0" />
+              <xs:element name="DonViTinh" msprop:Generator_UserColumnName="DonViTinh" msprop:Generator_ColumnPropNameInTable="DonViTinhColumn" msprop:Generator_ColumnPropNameInRow="DonViTinh" msprop:Generator_ColumnVarNameInTable="columnDonViTinh" type="xs:double" minOccurs="0" />
+              <xs:element name="SoLuongTonKho" msprop:Generator_UserColumnName="SoLuongTonKho" msprop:Generator_ColumnPropNameInTable="SoLuongTonKhoColumn" msprop:Generator_ColumnPropNameInRow="SoLuongTonKho" msprop:Generator_ColumnVarNameInTable="columnSoLuongTonKho" type="xs:string" minOccurs="0" />
+              <xs:element name="MoTa" msprop:Generator_ColumnPropNameInRow="MoTa" msprop:Generator_ColumnPropNameInTable="MoTaColumn" msprop:Generator_ColumnVarNameInTable="columnMoTa" msprop:Generator_UserColumnName="MoTa" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
